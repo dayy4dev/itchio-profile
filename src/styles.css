@@ -546,7 +546,7 @@ a.custom-source-code-ribbon {
   flex-direction: column;
   height: 1.3em;
   contain: strict;
-  font-size: 1.85em;
+  font-size: clamp(1.25rem, 4.8vw, 1.85em);
   line-height: 1.3em;
   white-space: nowrap;
 
@@ -704,30 +704,38 @@ a.custom-cb {
 
 
 
-/* 👉👈 */
+/* Waving hand 👋 */
 .custom-uwu > img {
-  --d: 1;
-
-  width: 1.5em;
-  height: 1.5em;
-  margin: .2em .1em;
-  transform-origin: center;
-  animation: plzzzz 1.15s ease-out infinite;
-
-  &:last-child {
-    --d: -1;
-  }
+  width: 1.6em;
+  height: 1.6em;
+  margin: .15em;
+  transform-origin: 70% 70%;
+  animation: wave-hand 1.8s ease-in-out infinite;
 }
 
-@keyframes plzzzz {
-  0%, 30%, 75%, 100% {
+@keyframes wave-hand {
+  0%, 60%, 100% {
     rotate: 0deg;
-    translate: 0;
   }
 
-  10%, 50%  {
-    rotate: calc( 9deg * var(--d) );
-    translate: calc( 5px * var(--d) ) 0;
+  10% {
+    rotate: 16deg;
+  }
+
+  20% {
+    rotate: -10deg;
+  }
+
+  30% {
+    rotate: 16deg;
+  }
+
+  40% {
+    rotate: -6deg;
+  }
+
+  50% {
+    rotate: 10deg;
   }
 }
 
@@ -1237,113 +1245,10 @@ s {
 }
 
 
-/* Pseudo footer */
-
-/* Absolutely foul */
-
 .collections,
 .user_page:not(:has(.collections)) .game_column {
-  margin-bottom: calc(350px - 3em);
+  margin-bottom: 2rem;
 }
-
-.custom-footer-container {
-  position: absolute;
-  bottom: 2.5em;
-  left: 0;
-  z-index: 9;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: calc(350px - 3em);
-  overflow: hidden;
-  background: var(--background);
-
-  & > hr {
-    z-index: 9;
-    width: 100%;
-    margin-block: 1em;
-    background: 0;
-    border-top: 3px dashed #fff5;
-  }
-}
-
-.custom-footer-content {
-  display: flex;
-  flex-grow: 1;
-  gap: 3em;
-  align-items: center;
-  justify-content: end;
-  padding: 2em 3em;
-
-  & a {
-    transition: .3s ease;
-
-    &:hover {
-      scale: 1.2;
-    }
-  }
-
-  & > a > img {
-    filter: drop-shadow(.5em .5em var(--secondary));
-  }
-}
-
-.custom-footer-end {
-  position: relative;
-  z-index: 9;
-  padding: 1.2em;
-  translate: 0 .5em;
-}
-
-.custom-fsp {
-  flex-grow: 1;
-}
-
-/* Human Made logo */
-.custom-hm {
-  position: relative;
-  width: 120px;
-  height: 120px;
-
-  & > :nth-child(1) {
-    inset: -100% -125%;
-    animation: human-made-stamp-rotate 15s infinite linear;
-  }
-
-  & > * {
-    position: absolute;
-    inset: -25%;
-    max-width: unset !important;
-  }
-
-  & > div {
-    inset: -100% -125%;
-    width: 400px;
-    height: 400px;
-    pointer-events: none;
-    box-shadow:
-      var(--background) 1em -90px 1em inset
-      , var(--background) 1em 90px 1em inset
-      ;
-  }
-}
-
-@keyframes human-made-stamp-rotate {
-  to {
-    rotate: 360deg;
-  }
-}
-
-.custom-footer-end, .custom-footer-end > span {
-  display: flex;
-
-/*   align-items: center; */
-}
-
-.custom-footer-end, .custom-footer-end > div {
-  gap: 1em;
-}
-
 
 @media ( width >= 780px ) {
   .collections {
@@ -1391,33 +1296,5 @@ s {
     & .game_grid_widget {
       grid-template-columns: minmax(0, 1fr) !important;
     }
-  }
-
-  .collections,
-  .user_page:not(:has(.collections)) .game_column {
-    margin-bottom: 820px;
-  }
-
-  .custom-footer-container {
-    height: 820px;
-  }
-
-  .custom-footer-content, .custom-footer-end {
-    flex-direction: column;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :root,
-  .user_page * {
-    transition: none !important;
-    animation: none !important;
-  }
-
-  .game_column::before,
-  .game_column::after,
-  .custom-window-titlebar > :first-child > strong,
-  .user_game_grid::before {
-    animation: none !important;
   }
 }
