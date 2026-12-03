@@ -1,22 +1,21 @@
 {
-  "itchUsername": "nnda",
-  "version": "1.14.2",
-  "name": "nnda-itchio-profile",
-  "description": "HTML & CSS source code and build pipelines for my itch.io profile page's content.",
+  "itchUsername": "rexd4dev",
+  "version": "2.0.0",
+  "name": "rexd4dev-itchio-profile",
+  "description": "HTML & CSS source code and build pipelines for rexd4dev's itch.io profile page.",
   "author": {
-    "name": "nnda",
-    "email": "talk@nnda.dev",
-    "url": "https://nnda.dev"
+    "name": "dayy4dev",
+    "url": "https://rexd4dev.itch.io"
   },
-  "homepage": "https://github.com/nndda/itchio-profile#readme",
+  "homepage": "https://github.com/dayy4dev/itchio-profile#readme",
   "license": "MIT",
   "private": true,
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nndda/itchio-profile.git"
+    "url": "git+https://github.com/dayy4dev/itchio-profile.git"
   },
   "bugs": {
-    "url": "https://github.com/nndda/itchio-profile/issues"
+    "url": "https://github.com/dayy4dev/itchio-profile/issues"
   },
   "scripts": {
     "build": "bun src/scripts/build.ts",
